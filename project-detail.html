@@ -775,6 +775,21 @@
           else {video.src=video.dataset.previewSrc;video.preload='metadata';}
         });
 
+        // Sitedeki videolar sessiz oynar. Ses kontrolunden acilmaya calisilsa bile tekrar kapatilir.
+        // Not: Orijinal MP4 dosyasinin ses kanali degistirilmez.
+        function keepSiteVideoMuted(event) {
+            const video = event.target;
+            if (!(video instanceof HTMLVideoElement)) return;
+            if (!video.muted) video.muted = true;
+            if (video.volume !== 0) video.volume = 0;
+        }
+        document.addEventListener('volumechange', keepSiteVideoMuted, true);
+        document.addEventListener('play', keepSiteVideoMuted, true);
+        document.querySelectorAll('video').forEach(video => {
+            video.muted = true;
+            video.volume = 0;
+        });
+
         const lightbox = document.getElementById('lightbox');
         const lightboxMedia = document.getElementById('lightboxMedia');
         const closeBtn = document.querySelector('.lightbox-close');

@@ -837,7 +837,7 @@
     <!-- CUSTOM VIDEO MODAL -->
     <div id="videoModal" class="vid-modal" onclick="closeVideoModal(event)">
         <div class="vid-modal-close" onclick="closeVideoModal(event)"><i class="fas fa-times"></i></div>
-        <video id="modalVideo" controls></video>
+        <video id="modalVideo" controls muted playsinline></video>
     </div>
 
     <footer class="footer">
@@ -1166,6 +1166,21 @@
         });
 
         
+        // Sitedeki videolar sessiz oynar. Ses kontrolunden acilmaya calisilsa bile tekrar kapatilir.
+        // Not: Orijinal MP4 dosyasinin ses kanali degistirilmez.
+        function keepSiteVideoMuted(event) {
+            const video = event.target;
+            if (!(video instanceof HTMLVideoElement)) return;
+            if (!video.muted) video.muted = true;
+            if (video.volume !== 0) video.volume = 0;
+        }
+        document.addEventListener('volumechange', keepSiteVideoMuted, true);
+        document.addEventListener('play', keepSiteVideoMuted, true);
+        document.querySelectorAll('video').forEach(video => {
+            video.muted = true;
+            video.volume = 0;
+        });
+
         // ====== UNIFIED VIEWER LOGIC (HER GÖRSEL & VİDEO AYNI SABİT BOYUTTA AÇILIR) ======
         let currentViewerIndex = 0;
         let visibleGalleryItems = [];
@@ -1225,6 +1240,8 @@
                 imgEl.style.display = 'none';
                 imgEl.src = '';
                 videoEl.style.display = 'block';
+                videoEl.muted = true;
+                videoEl.volume = 0;
                 videoEl.src = data.url;
                 videoEl.play().catch(() => {});
             } else {
@@ -1300,7 +1317,7 @@
 
             <div class="media-viewer-stage">
                 <img id="viewerImg" src="" alt="" style="display:none;">
-                <video id="viewerVideo" src="" controls playsinline autoplay style="display:none;"></video>
+                <video id="viewerVideo" src="" controls muted playsinline autoplay style="display:none;"></video>
             </div>
 
             <div class="media-viewer-footer">
