@@ -410,6 +410,18 @@
   .media-grid {grid-template-columns:1fr;}
   .gallery-card {aspect-ratio:4/3;}
 }
+/* Video ses kontrollerini gizle */
+video::-webkit-media-controls-mute-button {
+    display: none !important;
+}
+
+video::-webkit-media-controls-volume-slider {
+    display: none !important;
+}
+
+video::-webkit-media-controls-volume-control-container {
+    display: none !important;
+}
     </style>
 </head>
 <body>
